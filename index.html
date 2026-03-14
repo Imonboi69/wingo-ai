@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUPERGAIN V2</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ========== LOGIN SCREEN ========== -->
+<div id="loginScreen" class="screen active">
+  <div class="login-bg-art"><canvas id="loginCanvas"></canvas></div>
+  <div class="login-card">
+    <div class="login-logo">S</div>
+    <div class="login-title">SUPERGAIN V2</div>
+    <div class="login-subtitle">AI-Powered Prediction Engine</div>
+    <div class="stats-row">
+      <div class="stat-card loss">
+        <div class="stat-chart">
+          <svg viewBox="0 0 120 50" preserveAspectRatio="none">
+            <defs><linearGradient id="lossGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF3B3B" stop-opacity="0.4"/><stop offset="100%" stop-color="#FF3B3B" stop-opacity="0"/></linearGradient></defs>
+            <path d="M0,10 C20,8 30,35 50,32 C70,28 80,42 120,38 L120,50 L0,50Z" fill="url(#lossGrad)"/>
+            <path d="M0,10 C20,8 30,35 50,32 C70,28 80,42 120,38" fill="none" stroke="#FF3B3B" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="stat-pct">10%</div><div class="stat-label">Loss</div>
+      </div>
+      <div class="stat-card win">
+        <div class="stat-chart">
+          <svg viewBox="0 0 120 50" preserveAspectRatio="none">
+            <defs><linearGradient id="winGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#BEFF00" stop-opacity="0.4"/><stop offset="100%" stop-color="#BEFF00" stop-opacity="0"/></linearGradient></defs>
+            <path d="M0,40 C20,42 40,20 60,15 C80,10 100,8 120,5 L120,50 L0,50Z" fill="url(#winGrad)"/>
+            <path d="M0,40 C20,42 40,20 60,15 C80,10 100,8 120,5" fill="none" stroke="#BEFF00" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="stat-pct">90%</div><div class="stat-label">Win</div>
+      </div>
+    </div>
+    <div class="login-form">
+      <div class="input-group"><input type="text" placeholder="Username / Email" id="loginUser"/></div>
+      <div class="input-group"><input type="password" placeholder="Password" id="loginPass"/></div>
+      <button class="btn-login" onclick="enterApp()">ENTER ➔</button>
+    </div>
+    <div class="login-info">
+      <div class="login-info-item"><span class="icon">🎯</span><span>85–95%<br>Accuracy</span></div>
+      <div class="login-info-item"><span class="icon">⏱️</span><span>Real-Time<br>Play</span></div>
+      <div class="login-info-item"><span class="icon">🔒</span><span>Secure<br>& Safe</span></div>
+    </div>
+    <button class="btn-subscription" onclick="showSubscriptionScreen()">👑 Subscription</button>
+  </div>
+</div>
+
+<!-- ========== SUBSCRIPTION SCREEN ========== -->
+<div id="subscriptionScreen" class="screen">
+  <div class="sub-bg-art"></div>
+  <div class="sub-wrapper">
+    <div class="sub-logo-wrap">
+      <div class="sub-logo-circle"><span class="sub-logo-letter">S</span></div>
+    </div>
+    <div class="sub-title">Choose your plan!</div>
+    <div class="sub-subtitle">S U B S C R I B E &nbsp; N O W</div>
+    <div class="sub-desc">Subscribe today and unlock powerful tools, real-time insights, and premium support to help you trade smarter every day.</div>
+    <div id="subPlanCard" class="sub-plan-card"></div>
+    <div id="subDots" class="sub-dots"></div>
+    <div class="sub-know-more">KNOW MORE</div>
+    <div class="sub-info-row">
+      <div class="sub-info-item">
+        <div class="sub-info-icon">📋</div>
+        <div class="sub-info-text">
+          <div class="sub-info-title">User Policy</div>
+          <div class="sub-info-sub">Read the application policy &amp; user policy.</div>
+        </div>
+      </div>
+      <div class="sub-info-item">
+        <div class="sub-info-icon sub-info-icon-green">✅</div>
+        <div class="sub-info-text">
+          <div class="sub-info-title">Subscription</div>
+          <div class="sub-info-sub">Non-refundable — all payments.</div>
+        </div>
+      </div>
+    </div>
+    <button class="sub-btn-subscribe" onclick="subBuyNow()">→</button>
+    <button class="sub-btn-already" onclick="subGoBack()">← Back to Login</button>
+  </div>
+</div>
+
+<!-- ========== MAIN APP SCREEN ========== -->
+<div id="mainScreen" class="screen">
+  <div class="app-header">
+    <div class="app-logo-icon" id="headerDp">SG</div>
+    <div class="app-header-text">
+      <div class="app-header-title">SUPERGAIN V2</div>
+      <div class="app-header-marquee" id="headerMarquee"></div>
+    </div>
+    <div class="app-balance">
+      <span class="balance-icon">🪙</span>
+      <span class="balance-val" id="balanceVal">0,000</span>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <div class="graphs-section">
+      <div class="graph-panel loss-panel">
+        <canvas id="lossGraph"></canvas>
+        <div class="graph-pct">10</div>
+        <div class="graph-label">LOSS</div>
+      </div>
+      <div class="graph-panel win-panel">
+        <canvas id="winGraph"></canvas>
+        <div class="graph-pct">90</div>
+        <div class="graph-label">WIN</div>
+      </div>
+    </div>
+    <div class="brand-bar"><div class="brand-bar-text">✦ SUPERGAIN V2 ✦</div></div>
+
+    <div class="countdown-section">
+      <div class="countdown-display">
+        <div class="cd-block"><div class="cd-num" id="cdHours">00</div><div class="cd-label">Hours</div></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-block"><div class="cd-num" id="cdMins">00</div><div class="cd-label">Minutes</div></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-block"><div class="cd-num" id="cdSecs">00</div><div class="cd-label">Second</div></div>
+      </div>
+    </div>
+
+    <div class="section-title">◆ Select Platform</div>
+    <div class="platforms-scroll">
+      <div class="platform-card active" onclick="selectPlatform(this,'Tiranga')">
+        <img src="photo_2026-03-07_20-20-49.jpg" alt="Tiranga" class="platform-img"/>
+        <div class="platform-name">Tiranga</div>
+      </div>
+      <div class="platform-card" onclick="selectPlatform(this,'OK Win')">
+        <img src="1111.jpg" alt="OK Win" class="platform-img"/>
+        <div class="platform-name">OK Win</div>
+      </div>
+      <div class="platform-card" onclick="selectPlatform(this,'91 Club')">
+        <img src="1222.jpg" alt="91 Club" class="platform-img"/>
+        <div class="platform-name">91 Club</div>
+      </div>
+      <div class="platform-card" onclick="selectPlatform(this,'Lottery 7')">
+        <img src="13333.jpg" alt="Lottery 7" class="platform-img"/>
+        <div class="platform-name">Lottery 7</div>
+      </div>
+      <div class="platform-card" onclick="selectPlatform(this,'Tashan Win')">
+        <img src="14444444.jpg" alt="Tashan Win" class="platform-img"/>
+        <div class="platform-name">Tashan Win</div>
+      </div>
+      <div class="platform-card" onclick="selectPlatform(this,'BDG Game')">
+        <img src="1555.jpg" alt="BDG Game" class="platform-img"/>
+        <div class="platform-name">BDG Game</div>
+      </div>
+    </div>
+
+    <div class="connection-status" id="connectionStatus">
+      <span class="status-dot not" id="statusDot">●</span>
+      <span id="statusText">Not connected!</span>
+    </div>
+
+    <div class="section-title">◆ Select Timer</div>
+    <div class="timer-select">
+      <div class="timer-btn active" onclick="selectTimer(this,30)">
+        <img src="aab.jpg" alt="30s" class="timer-img"/>
+        <div class="timer-btn-label">WinGo 30Sec</div>
+      </div>
+      <div class="timer-btn" onclick="selectTimer(this,60)">
+        <img src="avvv.jpg" alt="1min" class="timer-img"/>
+        <div class="timer-btn-label">WinGo 1Min</div>
+      </div>
+      <div class="timer-btn" onclick="selectTimer(this,180)">
+        <img src="asahjj.jpg" alt="3min" class="timer-img"/>
+        <div class="timer-btn-label">WinGo 3Min</div>
+      </div>
+      <div class="timer-btn" onclick="selectTimer(this,300)">
+        <img src="photo_2026-03-08_20-39-31.jpg" alt="5min" class="timer-img"/>
+        <div class="timer-btn-label">WinGo 5Min</div>
+      </div>
+    </div>
+
+    <!-- LIVE RESULTS -->
+    <div class="live-results-section">
+      <div class="live-results-title">
+        <span class="live-dot"></span> LIVE RESULTS
+        <span class="live-api-badge">REAL-TIME</span>
+      </div>
+      <div class="live-results-scroll" id="liveResultsScroll">
+        <div class="live-loading">⏳ Loading results...</div>
+      </div>
+    </div>
+
+    <div class="period-bar">
+      <div class="period-info">
+        <span class="period-icon">🔮</span>
+        <span class="period-id" id="mainPeriodId">Loading...</span>
+      </div>
+      <div class="period-timer">
+        <span class="timer-icon">⏳</span>
+        <span class="timer-val" id="mainDrawTimer">--:--</span>
+      </div>
+    </div>
+
+    <div class="checklist">
+      <div class="checklist-title">⚡ Pre-Game Checklist</div>
+      <div class="checklist-text">Before initiating gameplay, please ensure all servers are operational. Verify server functionality by checking their status. If a server is not responding, please attempt to reconnect at a later time.</div>
+    </div>
+
+    <button class="btn-float-open" onclick="openFloatConfig()">🚀 OPEN FLOATING TOOL</button>
+
+    <div class="boost-section">
+      <div class="boost-header">
+        <div class="boost-title">⚡ Boost Your Earning Power</div>
+        <div class="boost-subtitle">A powerful tool designed for high-accuracy performance and daily rewards.</div>
+        <div class="boost-earnings">Earnings: ₹3,000 – ₹20,000</div>
+        <div class="boost-desc">Join thousands of users maximizing their potential through strategic, AI-enhanced predictions.</div>
+      </div>
+      <div class="info-cards-grid">
+        <div class="info-card" onclick="showInstruction('how')">
+          <div class="info-card-img-wrap"><div class="info-card-img how-img"></div></div>
+          <div class="info-card-title">How to Use SuperGain</div>
+          <div class="info-card-sub">"Click here to read the instructions now!"</div>
+        </div>
+        <div class="info-card" onclick="showInstruction('timing')">
+          <div class="info-card-img-wrap"><div class="info-card-img timing-img"></div></div>
+          <div class="info-card-title">Play Timing!</div>
+          <div class="info-card-sub">"Click here to read the instructions now!"</div>
+        </div>
+        <div class="info-card coming">
+          <div class="info-card-img-wrap"><div class="info-card-img coming1-img"></div></div>
+          <div class="info-card-title coming-title">Coming Soon!</div>
+          <div class="info-card-sub">"Stay tuned for more features!"</div>
+        </div>
+        <div class="info-card coming">
+          <div class="info-card-img-wrap"><div class="info-card-img coming2-img"></div></div>
+          <div class="info-card-title coming-title">Coming Soon!</div>
+          <div class="info-card-sub">"Stay tuned for more features!"</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item active" onclick="showTab('home',this)"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></div>
+    <div class="nav-item" onclick="showTab('history',this)"><span class="nav-icon">📋</span><span class="nav-label">History</span></div>
+    <div class="nav-item" onclick="showTab('boost',this)"><span class="nav-icon">🚀</span><span class="nav-label">Boost</span></div>
+    <div class="nav-item" onclick="showTab('settings',this)"><span class="nav-icon">⚙️</span><span class="nav-label">Settings</span></div>
+  </div>
+</div>
+
+<!-- ========== SETTINGS SCREEN ========== -->
+<div id="settingsScreen" class="screen">
+  <div class="app-header">
+    <div class="back-btn" onclick="showTab('home',null)">←</div>
+    <div class="app-header-text">
+      <div class="app-header-title">SETTINGS</div>
+      <div class="app-header-sub">Manage your account</div>
+    </div>
+  </div>
+  <div class="main-content" style="padding-bottom:80px;">
+    <div class="profile-card">
+      <div class="profile-dp" id="profileDp">😎</div>
+      <div class="profile-info">
+        <div class="profile-name" id="profileName">SuperGain User</div>
+        <div class="profile-tag">⚡ Premium Member</div>
+        <div class="profile-welcome" id="profileWelcome">Welcome back, Champion! 🏆</div>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-section-title">🖼️ Choose Your Avatar</div>
+      <div class="dp-grid">
+        <div class="dp-opt active" onclick="selectDp(this,'😎')">😎</div>
+        <div class="dp-opt" onclick="selectDp(this,'🦁')">🦁</div>
+        <div class="dp-opt" onclick="selectDp(this,'🐯')">🐯</div>
+        <div class="dp-opt" onclick="selectDp(this,'🦊')">🦊</div>
+        <div class="dp-opt" onclick="selectDp(this,'🐺')">🐺</div>
+        <div class="dp-opt" onclick="selectDp(this,'🦅')">🦅</div>
+        <div class="dp-opt" onclick="selectDp(this,'🔥')">🔥</div>
+        <div class="dp-opt" onclick="selectDp(this,'💎')">💎</div>
+        <div class="dp-opt" onclick="selectDp(this,'⚡')">⚡</div>
+        <div class="dp-opt" onclick="selectDp(this,'🚀')">🚀</div>
+        <div class="dp-opt" onclick="selectDp(this,'👑')">👑</div>
+        <div class="dp-opt" onclick="selectDp(this,'🎯')">🎯</div>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-section-title">👤 Account</div>
+      <div class="settings-item" onclick="openSettingPopup('username')">
+        <span class="settings-item-icon">✏️</span>
+        <span class="settings-item-label">Change Username</span>
+        <span class="settings-item-arrow">›</span>
+      </div>
+      <div class="settings-item" onclick="openSettingPopup('password')">
+        <span class="settings-item-icon">🔑</span>
+        <span class="settings-item-label">Change Password</span>
+        <span class="settings-item-arrow">›</span>
+      </div>
+      <div class="settings-item" onclick="toggle2FA(this)">
+        <span class="settings-item-icon">🛡️</span>
+        <span class="settings-item-label">Two-Factor Authentication</span>
+        <span class="settings-badge" id="twoFABadge">OFF</span>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-section-title">📖 About & Help</div>
+      <div class="settings-item" onclick="showInstruction('how')">
+        <span class="settings-item-icon">📘</span>
+        <span class="settings-item-label">How to Use SuperGain</span>
+        <span class="settings-item-arrow">›</span>
+      </div>
+      <div class="settings-item" onclick="showInstruction('timing')">
+        <span class="settings-item-icon">⏱️</span>
+        <span class="settings-item-label">Play Timing Guide</span>
+        <span class="settings-item-arrow">›</span>
+      </div>
+      <div class="settings-item" onclick="showInstruction('about')">
+        <span class="settings-item-icon">ℹ️</span>
+        <span class="settings-item-label">About SuperGain V2</span>
+        <span class="settings-item-arrow">›</span>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-section-title">⚠️ Account Actions</div>
+      <div class="settings-item danger" onclick="logoutUser()">
+        <span class="settings-item-icon">🚪</span>
+        <span class="settings-item-label">Logout</span>
+        <span class="settings-item-arrow">›</span>
+      </div>
+    </div>
+    <div class="app-version">SUPERGAIN V2 • Version 2.0.0</div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="showTab('home',this)"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></div>
+    <div class="nav-item" onclick="showTab('history',this)"><span class="nav-icon">📋</span><span class="nav-label">History</span></div>
+    <div class="nav-item" onclick="showTab('boost',this)"><span class="nav-icon">🚀</span><span class="nav-label">Boost</span></div>
+    <div class="nav-item active" onclick="showTab('settings',this)"><span class="nav-icon">⚙️</span><span class="nav-label">Settings</span></div>
+  </div>
+</div>
+
+<!-- ========== POPUPS ========== -->
+<div id="floatConfigScreen" class="popup-overlay">
+  <div class="float-config-sheet">
+    <div class="sheet-handle"></div>
+    <div class="float-logo">S</div>
+    <div class="float-brand">SUPERGAIN</div>
+    <div class="float-warning">
+      <div class="warning-title">⚠️ Warning: Floating Configuration</div>
+      <div class="warning-text">
+        <strong>Dear User,</strong><br><br>
+        Please note that the Floating feature requires specific configuration to function correctly.<br><br>
+        <span class="highlight">Before proceeding,</span> ensure you have followed the instructions provided to configure this feature.<br><br>
+        Unfortunately, our system has detected that the instructions have not been followed, resulting in the application malfunctioning.<br><br>
+        To resolve this issue, please revisit the configuration instructions and complete the necessary steps.<br><br>
+        <span class="green-text">Thank you for your attention to this matter.</span><br><br>
+        Best regards,<br><span class="blue-text">SUPERGAIN V2</span>
+      </div>
+    </div>
+    <button class="btn-in-web" onclick="openFloatingPredictor()">In Web</button>
+  </div>
+</div>
+
+<div id="platformPopup" class="popup-overlay">
+  <div class="mini-popup">
+    <div class="mini-popup-icon">✅</div>
+    <div class="mini-popup-title" id="platformPopupTitle">Platform Selected!</div>
+    <div class="mini-popup-sub">Now select your timer below to connect 👇</div>
+    <button class="btn-mini-ok" onclick="closePlatformPopup()">OK, Got It!</button>
+  </div>
+</div>
+
+<div id="connectedPopup" class="popup-overlay">
+  <div class="mini-popup connected">
+    <div class="mini-popup-icon anim-pulse">🟢</div>
+    <div class="mini-popup-title">Server Connected!</div>
+    <div class="mini-popup-sub">You are now connected and ready to predict! 🚀</div>
+    <button class="btn-mini-ok green" onclick="closeConnectedPopup()">Let's Go!</button>
+  </div>
+</div>
+
+<div id="instructionPopup" class="popup-overlay">
+  <div class="instruction-sheet">
+    <div class="sheet-handle"></div>
+    <div class="instruction-title" id="instrTitle"></div>
+    <div class="instruction-body" id="instrBody"></div>
+    <button class="btn-in-web" onclick="closeInstruction()">Close</button>
+  </div>
+</div>
+
+<div id="settingInputPopup" class="popup-overlay">
+  <div class="mini-popup" style="min-width:280px;">
+    <div class="mini-popup-title" id="settingInputTitle">Change Username</div>
+    <input type="text" id="settingInputField" class="setting-input" placeholder="Enter new value..."/>
+    <div style="display:flex;gap:10px;margin-top:14px;">
+      <button class="btn-mini-ok" style="flex:1;" onclick="saveSettingInput()">Save</button>
+      <button class="btn-mini-cancel" style="flex:1;" onclick="closeSettingPopup()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== FLOATING PREDICTOR ========== -->
+<div id="floatingPredictor">
+  <!-- HEADER -->
+  <div class="float-header" id="floatDragHandle">
+    <div class="float-header-left">
+      <div class="float-server-title">Server Port :</div>
+      <div class="float-port-code" id="floatPortCode">PORT CODE : 6738393838XXXXX ● CONNECTED ✅</div>
+    </div>
+    <div class="float-extra">
+      <span class="float-manual-btn">Manually</span>
+      <div class="float-close" onclick="closeFloat()">▣</div>
+    </div>
+  </div>
+
+  <!-- PERIOD + TIMER -->
+  <div class="float-period-row">
+    <div class="float-period-id">🔮 <span id="floatPeriodId">Loading...</span></div>
+    <div class="float-timer">⏱ <span id="floatTimer">--:--</span></div>
+  </div>
+
+  <!-- ANALYZING BAR -->
+  <div class="analyzing">
+    <div class="analyzing-dot"></div><div class="analyzing-dot"></div><div class="analyzing-dot"></div>
+    <div class="analyzing-text" id="floatAnalyzingText">SUPERGAIN V2 ENGINE ACTIVE — READY</div>
+  </div>
+
+  <!-- ACTION BUTTONS -->
+  <div class="float-result-area">
+    <button class="result-btn loss" onclick="recordResult('small')">LOSS</button>
+    <button class="result-btn result-main" onclick="requestPrediction()">RESULT</button>
+    <button class="result-btn win" onclick="recordResult('big')">WIN</button>
+  </div>
+
+  <!-- PREDICTION DISPLAY -->
+  <div class="prediction-display" id="predictionDisplay">
+    <div class="pred-label">▶ Press RESULT to Predict</div>
+    <div class="pred-result" id="predResultRow" style="display:none;">
+      <div class="pred-ball-wrap" id="predBallWrap"></div>
+      <div class="pred-right">
+        <div class="pred-value" id="predValue"></div>
+        <div class="pred-confidence" id="predConf"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORY - real balls -->
+  <div class="pred-history-label">◆ Last 10 Results</div>
+  <div class="pred-history" id="predHistory"></div>
+
+  <!-- AI ANALYSIS -->
+  <div class="float-ai-box" id="floatAiBox" style="display:none;">
+    <div class="float-ai-title">🧠 AI ENGINE</div>
+    <div class="float-ai-bars">
+      <div class="float-bar-row">
+        <span class="float-bar-label big">BIG</span>
+        <div class="float-bar-track"><div class="float-bar-fill big-fill" id="aiBigBar"></div></div>
+        <span class="float-bar-pct" id="aiBigPct">--%</span>
+      </div>
+      <div class="float-bar-row">
+        <span class="float-bar-label small">SML</span>
+        <div class="float-bar-track"><div class="float-bar-fill sml-fill" id="aiSmlBar"></div></div>
+        <span class="float-bar-pct" id="aiSmlPct">--%</span>
+      </div>
+    </div>
+    <div class="float-ai-text" id="floatAiText">Waiting for data...</div>
+  </div>
+
+  <!-- BOTTOM CONTROLS -->
+  <div class="float-controls">
+    <span class="float-ctrl-btn exit" onclick="closeFloat()">✕</span>
+    <button class="float-mode-btn active" id="modeBtnSimple" onclick="setMode('simple')">BIG/SML</button>
+    <button class="float-mode-btn" id="modeBtnFull" onclick="setMode('full')">+NUM</button>
+    <button class="float-auto-btn" id="autoPredBtn" onclick="toggleAutoPredict()">⚡AUTO</button>
+    <span class="float-ctrl-btn hide" onclick="minimizeFloat()">📌MIN</span>
+  </div>
+</div>
+<div id="floatMinimized" onclick="restoreFloat()">SG<br>⚡</div>
+
+<script src="app.js"></script>
+</body>
+</html>
